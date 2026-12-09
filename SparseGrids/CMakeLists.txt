@@ -116,8 +116,13 @@ target_link_libraries(Tasmanian_libsparsegrid  Tasmanian_dependencies)
 target_include_directories(Tasmanian_libsparsegrid PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/>)
 
 set_target_properties(Tasmanian_libsparsegrid PROPERTIES OUTPUT_NAME "tasmaniansparsegrid"
-                                                         SOVERSION ${Tasmanian_VERSION_MAJOR}
-                                                         VERSION   ${PROJECT_VERSION})
+                                                         SOVERSION ${Tasmanian_VERSION_MAJOR})
+
+if (NOT SKBUILD)
+    # full VERSION-SOVERSION should be avoided for scikit-build
+    # scikit-build does a copy of the files and messes up the SOVERSION symlinks
+    set_target_properties(Tasmanian_libsparsegrid PROPERTIES VERSION ${PROJECT_VERSION})
+endif()
 
 if (Tasmanian_ENABLE_OPENMP)
     # the nvcc compiler does nor recognize OpenMP, add the flag only to non-CUDA source files

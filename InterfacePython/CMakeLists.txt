@@ -119,6 +119,13 @@ endif()
 set(Tasmanian_libsparsegrid_path "${Tasmanian_final_install_path}/${Tasmanian_shared_lib_destination}/${CMAKE_SHARED_LIBRARY_PREFIX}tasmaniansparsegrid${CMAKE_SHARED_LIBRARY_SUFFIX}")
 set(Tasmanian_libdream_path      "${Tasmanian_final_install_path}/${Tasmanian_shared_lib_destination}/${CMAKE_SHARED_LIBRARY_PREFIX}tasmaniandream${CMAKE_SHARED_LIBRARY_SUFFIX}")
 set(Tasmanian_libcaddons_path    "${Tasmanian_final_install_path}/${Tasmanian_shared_lib_destination}/${CMAKE_SHARED_LIBRARY_PREFIX}tasmaniancaddons${CMAKE_SHARED_LIBRARY_SUFFIX}")
+
+if (SKBUILD AND NOT ${CMAKE_SYSTEM_NAME} STREQUAL "Windows")
+    foreach(__tsg_libtargetname_path Tasmanian_libsparsegrid_path Tasmanian_libdream_path Tasmanian_libcaddons_path)
+        set(${__tsg_libtargetname_path} "${${__tsg_libtargetname_path}}.${Tasmanian_VERSION_MAJOR}")
+    endforeach()
+endif()
+
 set(Tasmanian_libpaths           "${Tasmanian_final_install_path}/bin/")
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/TasmanianConfig.in.py"  "${CMAKE_CURRENT_BINARY_DIR}/configured/TasmanianConfig.py")
 

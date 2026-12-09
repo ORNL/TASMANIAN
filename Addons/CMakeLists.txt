@@ -33,8 +33,11 @@ if (Tasmanian_ENABLE_PYTHON) # the C addons are used by Python
     target_link_libraries(Tasmanian_caddons Tasmanian_addons)
 
     set_target_properties(Tasmanian_caddons PROPERTIES OUTPUT_NAME "tasmaniancaddons"
-                                                       SOVERSION ${Tasmanian_VERSION_MAJOR}
-                                                       VERSION   ${PROJECT_VERSION})
+                                                       SOVERSION ${Tasmanian_VERSION_MAJOR})
+
+    if (NOT SKBUILD)
+        set_target_properties(Tasmanian_caddons PROPERTIES VERSION ${PROJECT_VERSION})
+    endif()
 
     install(TARGETS Tasmanian_caddons EXPORT "${Tasmanian_export_name}")
 endif()

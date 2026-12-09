@@ -1,6 +1,6 @@
 [project]
 name = "Tasmanian"
-license = "BSD-3-Clause"
+license = {text = "BSD-3-Clause"}
 classifiers = ["Programming Language :: Python :: 3",
                "Programming Language :: C++",
                "Development Status :: 6 - Mature",
