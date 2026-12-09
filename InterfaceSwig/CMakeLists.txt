@@ -16,8 +16,12 @@ macro(Tasmanian_set_fortran_props)
     target_link_libraries(${Tasmanian_fprop_TARGET} Tasmanian_addons)
     set_target_properties(${Tasmanian_fprop_TARGET} PROPERTIES
                                                     OUTPUT_NAME ${Tasmanian_fprop_OUTPUT_NAME}
-                                                    SOVERSION ${Tasmanian_VERSION_MAJOR}
-                                                    VERSION   ${PROJECT_VERSION})
+                                                    SOVERSION ${Tasmanian_VERSION_MAJOR})
+
+    if (NOT SKBUILD)
+        set_target_properties(${Tasmanian_fprop_TARGET} PROPERTIES VERSION ${PROJECT_VERSION})
+    endif()
+
     target_include_directories(${Tasmanian_fprop_TARGET} PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/>)
 
     if (Tasmanian_ENABLE_MPI)

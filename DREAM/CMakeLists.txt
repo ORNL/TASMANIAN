@@ -27,8 +27,11 @@ target_include_directories(Tasmanian_libdream PUBLIC $<BUILD_INTERFACE:${CMAKE_C
 target_link_libraries(Tasmanian_libdream  Tasmanian_libsparsegrid)
 
 set_target_properties(Tasmanian_libdream PROPERTIES OUTPUT_NAME "tasmaniandream"
-                                                    SOVERSION ${Tasmanian_VERSION_MAJOR}
-                                                    VERSION   ${PROJECT_VERSION})
+                                                    SOVERSION ${Tasmanian_VERSION_MAJOR})
+
+if (NOT SKBUILD)
+    set_target_properties(Tasmanian_libdream PROPERTIES VERSION ${PROJECT_VERSION})
+endif()
 
 if (Tasmanian_ENABLE_OPENMP)
     target_compile_options(Tasmanian_libdream PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${OpenMP_CXX_FLAGS}>)
